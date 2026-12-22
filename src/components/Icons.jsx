@@ -28,13 +28,6 @@ export const Star = () => (
   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" /></svg>
 );
 
-export const LogoMark = () => (
-  <svg className="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M20 4 3 17.5h5.5V36h23V17.5H37L20 4Z" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" />
-    <rect x="15" y="23" width="10" height="13" rx="1" fill="var(--accent)" />
-  </svg>
-);
-
 /* Simple 24x24 stroke icon from a single path */
 export const Ico = ({ d }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>

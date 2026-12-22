@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { company, navLinks, services } from '../data/site';
-import { ArrowRight, LogoMark, SocialList } from './Icons';
+import logo from '../assets/logo.svg';
+import logoLight from '../assets/logo-light.svg';
+import { ArrowRight, SocialList } from './Icons';
 import { A, cx, usePage } from './common';
 
 export function Topbar() {
@@ -30,12 +32,8 @@ export function Topbar() {
 
 export function Logo({ light }) {
   return (
-    <A href="/" className={cx('logo', light && 'logo--light')} aria-label={light ? undefined : 'Homepage'}>
-      <LogoMark />
-      <span className="logo__text">
-        <span className="logo__name">{company.name}</span>
-        <span className="logo__sub">{company.sub}</span>
-      </span>
+    <A href="/" className={cx('logo', light && 'logo--light')} aria-label={`${company.name} – homepage`}>
+      <img className="logo__img" src={light ? logoLight : logo} alt="" width="723" height="372" />
     </A>
   );
 }

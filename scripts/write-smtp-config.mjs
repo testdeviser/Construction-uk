@@ -23,7 +23,7 @@ return [
   'username'  => ${php(env.SMTP_USERNAME)},
   'password'  => ${php(env.SMTP_PASSWORD)},
   'from'      => ${php(env.SMTP_FROM || env.SMTP_USERNAME)},
-  'from_name' => ${php(env.SMTP_FROM_NAME || 'Company Name Website')},
+  'from_name' => ${php(env.SMTP_FROM_NAME || 'Base Root Construction Website')},
 ];
 `;
 writeFileSync('dist/smtp-config.php', file, { mode: 0o600 });

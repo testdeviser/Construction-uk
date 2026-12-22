@@ -171,27 +171,10 @@ section#services, section#promo, section#projects, section#process, section#faqs
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: var(--charcoal);
   flex-shrink: 0;
 }
 
-.logo__mark { width: 42px; height: 42px; }
-
-.logo__text { display: flex; flex-direction: column; line-height: 1.1; }
-
-.logo__name {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.logo__sub {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.logo__img { display: block; width: auto; height: 66px; }
 
 /* Nav */
 .nav__list {
@@ -1866,8 +1849,8 @@ a.contact-card:hover .contact-card__go { opacity: 1; transform: none; }
   padding-top: 88px;
   padding-bottom: 40px;
 }
-.logo--light { color: var(--white); margin-bottom: 22px; }
-.logo--light .logo__sub { color: rgba(255,255,255,.55); }
+.logo--light { margin-bottom: 22px; }
+.logo--light .logo__img { height: 112px; }
 .footer__about p { color: rgba(255,255,255,.62); max-width: 340px; margin-bottom: 26px; }
 .footer h4 { position: relative; margin: 8px 0 26px; padding-bottom: 14px; font-size: 18px; font-weight: 800; color: var(--white); }
 .footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 3px; border-radius: 3px; background: var(--accent); transition: width .5s var(--ease); }
@@ -1902,7 +1885,7 @@ a.fcontact:hover .fcontact__icon { background: var(--accent); color: var(--white
 /* oversized wordmark */
 .footer__brand {
   position: relative; text-align: center; white-space: nowrap; overflow: hidden;
-  font-size: clamp(120px, 12.6vw, 200px); font-weight: 800; letter-spacing: -.05em; line-height: .9;
+  font-size: clamp(60px, 8.3vw, 132px); font-weight: 800; letter-spacing: -.05em; line-height: .9;
   margin: 10px 0 -0.14em; user-select: none;
 }
 .footer__brand span {
@@ -2362,7 +2345,7 @@ main > section:not(.hero),
   .faq__body p { padding: 0 20px 22px 72px; font-size: 15px; }
 
   /* footer */
-  .footer__brand { font-size: 13.5vw; }
+  .footer__brand { font-size: 8.2vw; }
   .footer__bottom-inner { flex-direction: column; justify-content: center; gap: 10px; height: auto; padding-top: 20px; padding-bottom: 20px; text-align: center; }
   .footer__bottom ul { flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: 14px; }
   .footer__bottom p { font-size: 14px; }
@@ -2381,9 +2364,7 @@ main > section:not(.hero),
   .header__cta { display: none; }
   .header__inner { height: 66px; }
   .nav { max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); }
-  .logo__mark { width: 36px; height: 36px; }
-  .logo__name { font-size: 20px; }
-  .logo__sub { font-size: 11px; }
+  .logo__img { height: 54px; }
   .burger { width: 44px; height: 44px; }
 
   .reveal-line { white-space: normal; }
@@ -2507,7 +2488,6 @@ main > section:not(.hero),
   .topbar__label { display: none; }
   .topbar__value { white-space: nowrap; }
   .topbar__social a { width: 38px; }
-  .logo__sub { display: none; }
   .svc-picks { grid-template-columns: 1fr; }
   .about__visual { height: 320px; }
   .about__tags { display: none; }
