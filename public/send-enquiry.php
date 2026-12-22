@@ -22,7 +22,7 @@
 
 // ---------- Settings ----------
 $TO_EMAIL   = 'devdeviser@gmail.com';      // where enquiries are sent (temporary – change before launch)
-$SITE_NAME  = 'Company Name';              // shown as the sender name and in the subject
+$SITE_NAME  = 'Base Root Construction';              // shown as the sender name and in the subject
 $MAX_PER_IP = 5;                           // max enquiries per visitor…
 $WINDOW_SEC = 600;                         // …in this many seconds (10 minutes)
 

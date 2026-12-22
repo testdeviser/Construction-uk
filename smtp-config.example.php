@@ -25,5 +25,5 @@ return [
   'username'  => 'sender@gmail.com',   // the Gmail address you log in with
   'password'  => 'xxxx xxxx xxxx xxxx', // the 16-character App Password (NOT your normal password)
   'from'      => 'sender@gmail.com',   // usually the same as username
-  'from_name' => 'Company Name Website',
+  'from_name' => 'Base Root Construction Website',
 ];
