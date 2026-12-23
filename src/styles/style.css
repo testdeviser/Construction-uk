@@ -2899,8 +2899,10 @@ a.copt:hover .copt__go { background: var(--charcoal); border-color: var(--charco
   position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2;
   display: flex; align-items: center; gap: 14px; padding: 16px 18px;
   border-radius: 16px; background: var(--white); box-shadow: 0 18px 40px rgba(0,0,0,.25);
-  font-weight: 700; color: var(--charcoal);
+  font-weight: 700; color: var(--charcoal); transition: color .25s var(--ease);
 }
+a.location__card:hover { color: var(--accent); }
+a.location__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .location__card small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
 .location__card-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: var(--white); }
 .location__card-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }

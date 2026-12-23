@@ -62,7 +62,7 @@ export default function Footer() {
             <ul className="footer__contact">
               <li><a href={company.phoneHref} className="fcontact"><span className="fcontact__icon"><PhoneIcon /></span><span><small>Phone</small>{company.phone}</span></a></li>
               <li><a href={`mailto:${company.email}`} className="fcontact"><span className="fcontact__icon"><MailIcon /></span><span><small>Email</small>{company.email}</span></a></li>
-              <li><div className="fcontact"><span className="fcontact__icon"><PinIcon /></span><span><small>Location</small>{company.address}</span></div></li>
+              <li><a href={company.mapHref} target="_blank" rel="noopener noreferrer" className="fcontact"><span className="fcontact__icon"><PinIcon /></span><span><small>Location</small>{company.address}<span className="sr-only"> (opens Google Maps in a new tab)</span></span></a></li>
             </ul>
           </Reveal>
         </div>
