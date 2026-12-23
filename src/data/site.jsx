@@ -13,6 +13,7 @@ export const company = {
   phoneHref: 'tel:+447395671627',
   email: 'hi@baserootconstruction.co.uk',
   address: 'Ashmore Avenue, Wolverhampton',
+  mapHref: 'https://www.google.com/maps/place/Ashmore+Ave,+Wolverhampton,+UK/@52.6159187,-2.0569871,17z/data=!4m6!3m5!1s0x48709ec35c9d04d3:0x76a2377c6d2d370b!8m2!3d52.6159187!4d-2.0569871',   // the address links here
 };
 
 /* `page` marks which page a link belongs to (highlights it in the menu).

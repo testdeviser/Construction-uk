@@ -9,7 +9,7 @@ const optionIcons = { phone: PhoneIcon, mail: MailIcon, pin: PinIcon };
 const optionValues = {
   phone: { text: company.phone, href: company.phoneHref },
   email: { text: company.email, href: `mailto:${company.email}` },
-  address: { text: company.address, href: null },
+  address: { text: company.address, href: company.mapHref, newTab: true },
 };
 
 /* ---------- 02 Quick contact options ---------- */
@@ -21,12 +21,12 @@ export function ContactOptions() {
           const Icon = optionIcons[o.icon];
           const v = optionValues[o.key];
           return (
-            <Reveal as={v.href ? 'a' : 'div'} href={v.href || undefined} className="copt" d={i} key={o.key}>
+            <Reveal as="a" href={v.href} {...(v.newTab && { target: '_blank', rel: 'noopener noreferrer' })} className="copt" d={i} key={o.key}>
               <span className="copt__icon" aria-hidden="true"><Icon /></span>
               <span className="copt__label">{o.label}</span>
               <strong className="copt__value">{v.text}</strong>
               <span className="copt__note">{o.note}</span>
-              {v.href && <span className="copt__go" aria-hidden="true"><ArrowRight /></span>}
+              <span className="copt__go" aria-hidden="true"><ArrowRight /></span>
             </Reveal>
           );
         })}
@@ -110,10 +110,10 @@ export function Location() {
               <span className="location__map-label">Map</span>
             </div>
           )}
-          <div className="location__card">
+          <a href={company.mapHref} target="_blank" rel="noopener noreferrer" className="location__card">
             <span className="location__card-icon" aria-hidden="true"><PinIcon /></span>
-            <span><small>Our Address</small>{company.address}</span>
-          </div>
+            <span><small>Our Address</small>{company.address}<span className="sr-only"> (opens Google Maps in a new tab)</span></span>
+          </a>
         </Reveal>
 
         <div className="location__content">

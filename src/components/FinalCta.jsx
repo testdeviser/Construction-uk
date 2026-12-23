@@ -75,10 +75,11 @@ export default function FinalCta() {
               </a>
             </li>
             <li>
-              <div className="contact-card contact-card--static">
+              <a href={company.mapHref} target="_blank" rel="noopener noreferrer" className="contact-card" aria-label={`Location: ${company.address} (opens Google Maps in a new tab)`}>
                 <span className="contact-list__icon"><PinIcon /></span>
                 <span className="contact-card__txt"><span>Location</span><b>{company.address}</b></span>
-              </div>
+                <span className="contact-card__go"><ArrowRight /></span>
+              </a>
             </li>
           </Reveal>
 

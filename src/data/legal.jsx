@@ -17,6 +17,7 @@ import { company } from './site';
 
 const img = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+const addressLink = { label: company.address, href: company.mapHref };
 const emailLink = { label: company.email, href: `mailto:${company.email}` };
 const phoneLink = { label: company.phone, href: company.phoneHref };
 
@@ -42,7 +43,7 @@ export const privacyPage = {
         `${company.name} is the data controller responsible for your personal information. This means we decide how and why it is used.`,
         { list: [
           `Company: ${company.name} [registered company name and number, if applicable]`,
-          `Address: ${company.address}`,
+          ['Address: ', addressLink],
           ['Email: ', emailLink],
           ['Phone: ', phoneLink],
         ] },
@@ -172,7 +173,7 @@ export const privacyPage = {
         { list: [
           ['Email: ', emailLink],
           ['Phone: ', phoneLink],
-          `Address: ${company.address}`,
+          ['Address: ', addressLink],
         ] },
       ],
     },
@@ -198,7 +199,7 @@ export const termsPage = {
     {
       id: 'about', title: 'About Us',
       blocks: [
-        `This website is operated by ${company.name} [registered company name and number, if applicable], ${company.address}.`,
+        [`This website is operated by ${company.name} [registered company name and number, if applicable], `, addressLink, '.'],
         ['You can contact us by email at ', emailLink, ' or by phone on ', phoneLink, '.'],
       ],
     },
@@ -280,7 +281,7 @@ export const termsPage = {
         { list: [
           ['Email: ', emailLink],
           ['Phone: ', phoneLink],
-          `Address: ${company.address}`,
+          ['Address: ', addressLink],
         ] },
       ],
     },
