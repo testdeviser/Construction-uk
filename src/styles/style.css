@@ -2820,7 +2820,7 @@ a.copt:hover .copt__go { background: var(--charcoal); border-color: var(--charco
   padding: 14px 20px 14px 14px; border-radius: 18px;
   background: var(--white); border: 1px solid var(--line);
   box-shadow: 0 18px 40px rgba(31,31,31,.10);
-  font-size: 15px; font-weight: 800; color: var(--charcoal);
+  font-size: 15px; font-weight: 800; color: var(--charcoal); white-space: nowrap;
   animation: float 6s ease-in-out infinite;
   transition: border-color .25s var(--ease), color .25s var(--ease);
 }
@@ -2832,8 +2832,10 @@ a.copt:hover .copt__go { background: var(--charcoal); border-color: var(--charco
 .enq-float__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .enq-float:hover { border-color: rgba(232,87,42,.45); color: var(--accent); }
 .enq-float:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.enq-float--left { top: 90px; left: 0; }
-.enq-float--right { bottom: 110px; right: 0; animation-delay: -3s; }
+/* placed from the form's edge (half its 760px width + a gap for the tilted card), so a long
+   phone number or email grows outwards and never covers the form */
+.enq-float--left { top: 90px; right: calc(50% + 380px + 38px); }
+.enq-float--right { bottom: 110px; left: calc(50% + 380px + 38px); animation-delay: -3s; }
 
 /* reassurance row */
 .enq-perks {
@@ -2852,7 +2854,10 @@ a.copt:hover .copt__go { background: var(--charcoal); border-color: var(--charco
   .enq-float { animation: none; }
 }
 /* the floating cards need room beside the form */
-@media (max-width: 1280px) {
+@media (max-width: 1620px) { /* less room: icon above the text makes the cards narrower */
+  .enq-float { flex-direction: column; align-items: flex-start; padding: 16px; font-size: 14px; }
+}
+@media (max-width: 1420px) { /* no room: the same details are in the contact cards above */
   .enq-float { display: none; }
 }
 @media (max-width: 900px) {
