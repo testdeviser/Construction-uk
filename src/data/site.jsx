@@ -291,12 +291,10 @@ export const contactPage = {
     eyebrow: 'Find Us',
     title: 'Building & Renovation Specialists Across the', accent: 'UK',
     text: 'From complete house rebuilds to everyday repairs, we provide building and home improvement solutions for properties across the UK.',
-    // PLACEHOLDERS – replace with your real opening hours before launch
-    hours: [
-      { day: 'Monday – Friday', time: '[Opening Hours]' },
-      { day: 'Saturday', time: '[Opening Hours]' },
-      { day: 'Sunday', time: '[Opening Hours]' },
-    ],
+    // Opening hours: the box is hidden while this list is empty. Add lines like these to show it:
+    //   { day: 'Monday – Friday', time: '8:00am – 5:00pm' },
+    //   { day: 'Sunday', time: 'Closed' },
+    hours: [],
     // Google map of the address above. For an exact pin, use Share › Embed a map on Google Maps and paste the src="…" value
     mapEmbed: 'https://www.google.com/maps?q=Ashmore+Avenue,+Wolverhampton,+UK&z=15&hl=en-GB&output=embed',
   },

@@ -121,17 +121,19 @@ export function Location() {
           <Reveal as="h2" className="h2" d={1}><Title text={location.title} accent={location.accent} /></Reveal>
           <Reveal as="p" className="lead" d={2}>{location.text}</Reveal>
 
-          <Reveal className="hours" d={3}>
-            <p className="hours__title">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-              Opening Hours
-            </p>
-            <ul>
-              {location.hours.map((h) => (
-                <li key={h.day}><span>{h.day}</span><b>{h.time}</b></li>
-              ))}
-            </ul>
-          </Reveal>
+          {location.hours.length > 0 && (
+            <Reveal className="hours" d={3}>
+              <p className="hours__title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+                Opening Hours
+              </p>
+              <ul>
+                {location.hours.map((h) => (
+                  <li key={h.day}><span>{h.day}</span><b>{h.time}</b></li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
 
           <Reveal className="btn-group" d={4}>
             <A href={quoteHref} className="btn btn--primary">Get a Free Quote <ArrowRight /></A>
