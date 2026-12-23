@@ -512,10 +512,11 @@ p { margin: 0 0 16px; color: var(--muted); }
   font-weight: 800;
   letter-spacing: -.04em;
 }
-.reveal-line { display: block; white-space: nowrap; overflow: hidden; padding-bottom: .06em; }
+/* overflow hides the line before it slides up; the padding leaves room for g, p, y and the negative margin cancels it so line spacing is unchanged */
+.reveal-line { display: block; white-space: nowrap; overflow: hidden; padding-bottom: .24em; margin-bottom: -.18em; }
 .reveal-line > span {
   display: inline-block;
-  transform: translateY(105%);
+  transform: translateY(130%);
   animation: lineUp .9s var(--ease) forwards;
   animation-delay: calc(var(--d) * .12s + .15s);
 }
