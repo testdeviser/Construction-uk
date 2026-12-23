@@ -12,7 +12,7 @@ export const company = {
   phone: '+44 7395 671627',
   phoneHref: 'tel:+447395671627',
   email: 'hi@baserootconstruction.co.uk',
-  address: '[Company Address]',
+  address: 'Ashmore Avenue, Wolverhampton',
 };
 
 /* `page` marks which page a link belongs to (highlights it in the menu).
@@ -297,8 +297,8 @@ export const contactPage = {
       { day: 'Saturday', time: '[Opening Hours]' },
       { day: 'Sunday', time: '[Opening Hours]' },
     ],
-    // Paste a Google Maps embed URL here (Share › Embed a map › copy the src="…" value) to show a live map
-    mapEmbed: '',
+    // Google map of the address above. For an exact pin, use Share › Embed a map on Google Maps and paste the src="…" value
+    mapEmbed: 'https://www.google.com/maps?q=Ashmore+Avenue,+Wolverhampton,+UK&z=15&hl=en-GB&output=embed',
   },
 };
 
