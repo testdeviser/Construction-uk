@@ -118,15 +118,15 @@ export const projectFilters = [
 const catLabel = Object.fromEntries(projectFilters.map((f) => [f.key, f.label]));
 
 export const projects = [
-  { cat: 'renovation', image: img('1598307754921-da47ead0ad5f', 800), alt: 'Renovated brick house with a white front door' },
-  { cat: 'kitchen', image: img('1617228069096-4638a7ffc906', 800), alt: 'Modern kitchen with island and large window' },
-  { cat: 'garden', image: img('1782594700873-bbeefef37e11', 1200), alt: 'House with a winding driveway and manicured lawn' },
-  { cat: 'roofing', image: img('1792628952403-2e6db62a9e76', 800), alt: 'Converted loft room with light wood flooring' },
-  { cat: 'kitchen', image: img('1584622650111-993a426fbf0a', 800), alt: 'Modern bathroom with shower and vanity' },
-  { cat: 'renovation', image: img('1583847268964-b28dc8f51f92', 800), alt: 'Renovated living room with a large window' },
-  { cat: 'garden', image: img('1711098256664-d2ea62e6e376', 1200), alt: 'Brick house with a new driveway' },
-  { cat: 'roofing', image: img('1763665814965-b5c4b3547908', 800), alt: 'New roof tiles being installed on a house' },
-].map((p, i) => ({ ...p, id: i + 1, title: 'Project Title', catLabel: catLabel[p.cat] }));
+  { cat: 'renovation', image: img('1598307754921-da47ead0ad5f', 800), title: 'Brick House Renovation', alt: 'Renovated brick house with a white front door' },
+  { cat: 'kitchen', image: img('1617228069096-4638a7ffc906', 800), title: 'Modern Fitted Kitchen', alt: 'Modern kitchen with island and large window' },
+  { cat: 'garden', image: img('1782594700873-bbeefef37e11', 1200), title: 'Landscaped Front Garden', alt: 'House with a winding driveway and manicured lawn' },
+  { cat: 'roofing', image: img('1792628952403-2e6db62a9e76', 800), title: 'Bright Loft Space', alt: 'Converted loft room with light wood flooring' },
+  { cat: 'kitchen', image: img('1584622650111-993a426fbf0a', 800), title: 'Contemporary Bathroom', alt: 'Modern bathroom with shower and vanity' },
+  { cat: 'renovation', image: img('1583847268964-b28dc8f51f92', 800), title: 'Living Room Makeover', alt: 'Renovated living room with a large window' },
+  { cat: 'garden', image: img('1711098256664-d2ea62e6e376', 1200), title: 'Smart Front Entrance', alt: 'Brick house with an oak front door and potted trees' },
+  { cat: 'roofing', image: img('1763665814965-b5c4b3547908', 800), title: 'New Tiled Roof', alt: 'New roof tiles being installed on a house' },
+].map((p, i) => ({ ...p, id: i + 1, catLabel: catLabel[p.cat] }));
 
 export const processSteps = [
   {
@@ -594,7 +594,7 @@ export const servicePages = {
         {
           title: 'Driveway Installation', icon: 'M7 21 10 3M17 21 14 3M12 5v2M12 10v2M12 15v2',  // road
           text: "Give your property a practical, attractive approach with a new driveway that improves access and adds to your home's kerb appeal.",
-          image: img('1711098256664-d2ea62e6e376', 1100), alt: 'Brick house with a new driveway',
+          image: img('1711098256664-d2ea62e6e376', 1100), alt: 'Brick house with an oak front door and potted trees',
           points: ['New driveway installations', 'Improved access and parking', 'Quality materials and finishing', 'Enhanced kerb appeal'],
         },
       ],
