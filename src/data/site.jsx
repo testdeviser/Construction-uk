@@ -1,8 +1,6 @@
 /* =========================================================
    All homepage content lives here.
    Edit this file to change text, images, services, projects etc.
-   NOTE: 020 7946 0123 and info@example.com are DUMMY contact details
-   (Ofcom drama-range number / reserved example domain). Replace before launch.
    ========================================================= */
 
 const img = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -11,9 +9,9 @@ export const company = {
   name: 'Base Root Construction',
   sub: 'Building & Renovations',
   tagline: 'Building & Renovation Specialists Across the UK',
-  phone: '020 7946 0123',
-  phoneHref: 'tel:+442079460123',
-  email: 'info@example.com',
+  phone: '+44 7395 671627',
+  phoneHref: 'tel:+447395671627',
+  email: 'hi@baserootconstruction.co.uk',
   address: '[Company Address]',
 };
 
