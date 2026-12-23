@@ -4,9 +4,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pages } from './src/pages.js'
 
-// Folder the site lives in on the server: https://tdcatalog.com/design/construction-uk/
-// Change this if the site moves (e.g. to '/' for its own domain).
-const BASE = '/design/construction-uk/'
+// Folder the site lives in on the server: '/' = the top of its own domain.
+// For a sub-folder use e.g. '/design/construction-uk/' (and see server-dir in deploy.yml).
+const BASE = '/'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 

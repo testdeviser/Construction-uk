@@ -50,6 +50,6 @@ jobs:
           port: 21
           protocol: ftps
           local-dir: ./dist/
-          # The FTP account's root is the website's /design/ folder,
-          # so the site goes into construction-uk/ inside it.
-          server-dir: ./construction-uk/
+          # The FTP account's directory must be the domain's Document Root
+          # (cPanel -> Domains), so the site goes straight into it.
+          server-dir: ./
