@@ -882,6 +882,10 @@ p { margin: 0 0 16px; color: var(--muted); }
   pointer-events: none;
   transition: opacity .3s var(--ease), transform .3s var(--ease);
 }
+.svc__body::before { /* dark fade behind the text, as tall as the text plus a soft edge, so it reads on light photos too */
+  content: ""; position: absolute; inset: -80px 0 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(17,17,17,.88) 0, rgba(17,17,17,.68) calc(100% - 116px), rgba(17,17,17,.3) calc(100% - 56px), rgba(17,17,17,0) 100%);
+}
 .svc.is-active .svc__body {
   opacity: 1;
   transform: none;
