@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router';
 import './styles/style.css';
 import App from './App.jsx';
 
-// BASE_URL is '/' in dev and '/design/construction-uk/' in the build (see vite.config.js)
+// BASE_URL is the folder the site lives in, set by BASE in vite.config.js
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
 createRoot(document.getElementById('root')).render(

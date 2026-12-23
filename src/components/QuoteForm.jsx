@@ -32,7 +32,7 @@ const empty = { service: '', name: '', phone: '', email: '', postcode: '', messa
 const FORMSUBMIT_TO = 'devdeviser@gmail.com';
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${FORMSUBMIT_TO}`;
 
-// Backup: our PHP mailer next to the site (e.g. /design/construction-uk/send-enquiry.php)
+// Backup: our PHP mailer next to the site (/send-enquiry.php)
 const PHP_ENDPOINT = import.meta.env.BASE_URL + 'send-enquiry.php';
 const SEND_ERROR = "Sorry, we couldn't send your enquiry right now. Please try again or call us.";
 
