@@ -5,11 +5,9 @@
    The real file is called smtp-config.php and sits next to send-enquiry.php
    on the server. It contains a password, so it is never committed to Git.
 
-   It is created automatically on every deploy from these GitHub Secrets
-   (repo › Settings › Secrets and variables › Actions):
-     SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USERNAME, SMTP_PASSWORD
-     (optional) SMTP_FROM, SMTP_FROM_NAME
-   …or you can upload a copy of this file, filled in and renamed, by FTP.
+   Not used at the moment: the form sends with the server's own mail().
+   To use it, upload a copy of this file, filled in and renamed, by FTP.
+   (scripts/write-smtp-config.mjs can also write it from SMTP_* variables.)
 
    Gmail example (recommended for now):
    1. Sign in to the Gmail account that will SEND the emails.

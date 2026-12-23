@@ -5,23 +5,19 @@
    Every quote form on the site (homepage hero, homepage contact box,
    Contact page) POSTs JSON here; this script checks the data and emails it.
 
-   How it sends – best first:
-   1. SMTP: logs in to a real mailbox (e.g. Gmail with an App Password) and
-      sends through that provider's mail server. Signed by the provider, so it
-      lands in the inbox. Used when smtp-config.php exists next to this file.
-   2. PHP mail(): the web server sends it directly. Works on most hosts but
-      Gmail often files these under Spam. Used as a backup.
+   How it sends: with the web server's own mail(). The mailbox above is on the
+   same hosting account, so the email is delivered directly on the server.
 
-   smtp-config.php holds the mailbox password, so it is NOT in Git – the deploy
-   writes it from GitHub Secrets (see .github/workflows/deploy.yml and
-   smtp-config.example.php in the project root).
+   Optional: if a smtp-config.php exists next to this file (see
+   smtp-config.example.php), it logs in to that mailbox and sends through it
+   instead. The deploy does not create one.
 
    Vite copies this file from /public into the build. It only runs on the live
    PHP server – in `npm run dev` the form fakes a successful send.
    ========================================================= */
 
 // ---------- Settings ----------
-$TO_EMAIL   = 'devdeviser@gmail.com';      // where enquiries are sent (temporary – change before launch)
+$TO_EMAIL   = 'hi@baserootconstruction.co.uk';   // where enquiries are sent (mailbox on this same server)
 $SITE_NAME  = 'Base Root Construction';              // shown as the sender name and in the subject
 $MAX_PER_IP = 5;                           // max enquiries per visitor…
 $WINDOW_SEC = 600;                         // …in this many seconds (10 minutes)
