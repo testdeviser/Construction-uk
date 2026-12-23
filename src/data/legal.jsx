@@ -2,7 +2,7 @@
    PRIVACY POLICY (/privacy-policy) and TERMS & CONDITIONS (/terms-conditions)
    ---------------------------------------------------------
    IMPORTANT: this is template wording written to match how this website
-   works (quote form, email delivery, Google Fonts, no tracking cookies).
+   works (quote form, email delivery, Google Fonts, Google map on the Contact page, no tracking cookies of our own).
    It is not legal advice – have it reviewed by a solicitor, fill in every
    [placeholder] and update `updated` before launch.
 
@@ -107,6 +107,7 @@ export const privacyPage = {
         'Our website does not use cookies for tracking, analytics or advertising, and we do not store anything on your device.',
         'When you send an enquiry, the details you enter in the quote form are sent to us by email through our website hosting and email providers.',
         'To display the website, your browser loads fonts from Google Fonts and some images from Unsplash. When this happens, these services receive your IP address so they can deliver the content. Their use of this information is covered by their own privacy policies.',
+        'Our Contact page also shows a map from Google Maps. When the map loads, Google receives your IP address and may set its own cookies on your device. This is covered by the Google Privacy Policy.',
         'Our website also links to our social media pages. If you follow these links, the social media platform\'s own privacy policy applies.',
       ],
     },
