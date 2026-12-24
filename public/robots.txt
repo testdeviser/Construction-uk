@@ -1,0 +1,7 @@
+# Base Root Construction
+# https://baserootconstruction.co.uk/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://baserootconstruction.co.uk/sitemap.xml
