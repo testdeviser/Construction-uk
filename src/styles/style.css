@@ -1891,7 +1891,7 @@ a.fcontact:hover .fcontact__icon { background: var(--accent); color: var(--white
 .footer__brand {
   position: relative; text-align: center; white-space: nowrap; overflow: hidden;
   font-size: clamp(60px, 8.3vw, 132px); font-weight: 800; letter-spacing: -.05em; line-height: .9;
-  margin: 10px 0 -0.14em; user-select: none;
+  margin: calc(10px - .16em) 0 .02em; user-select: none;   /* sits just above the bottom bar, so the letters aren't cut off */
 }
 .footer__brand span {
   display: inline-block; padding: 0 .06em;
