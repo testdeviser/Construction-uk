@@ -7,6 +7,8 @@ import { pages } from './src/pages.js'
 // Folder the site lives in on the server: '/' = the top of its own domain.
 // For a sub-folder use e.g. '/design/construction-uk/' (and see server-dir in deploy.yml).
 const BASE = '/'
+// Full address of the live site, used in sitemap.xml
+const SITE_URL = 'https://baserootconstruction.co.uk'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -14,7 +16,8 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
    send every URL to index.html, so after the build we write a copy of index.html into
    a folder per page (about/index.html …) with that page's own <title> and description.
    Opening or refreshing /about then loads a real file, and React Router takes over.
-   Old .html links (about.html …) get a tiny redirect page to the new address. */
+   Old .html links (about.html …) get a tiny redirect page to the new address.
+   It also writes sitemap.xml, listing every page in src/pages.js. */
 function pageFolders() {
   let outDir
   return {
@@ -42,6 +45,14 @@ function pageFolders() {
 </head><body><a href="${to}">${esc(p.title)}</a></body></html>
 `)
       }
+
+      // Addresses end in "/" because that is where the server sends /about etc.
+      const urls = pages.map((p) => `  <url><loc>${SITE_URL}${BASE}${p.path === '/' ? '' : `${p.path.slice(1)}/`}</loc></url>`)
+      writeFileSync(resolve(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`)
     },
   }
 }
