@@ -1,0 +1,8 @@
+# Base Root Construction
+# https://baserootconstruction.co.uk/
+
+User-agent: *
+Allow: /
+
+# Enable the following directive once the XML sitemap is live:
+# Sitemap: https://baserootconstruction.co.uk/sitemap.xml
