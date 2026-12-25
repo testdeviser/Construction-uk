@@ -7,6 +7,7 @@ import Projects from '../components/Projects';
 import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
 import Faqs from '../components/Faqs';
+import Blog from '../components/Blog';
 import FinalCta from '../components/FinalCta';
 
 /* Homepage (/) */
@@ -22,6 +23,7 @@ export default function HomePage() {
       <Process />
       <Testimonials />
       <Faqs />
+      <Blog limit={3} />
       <FinalCta />
     </>
   );

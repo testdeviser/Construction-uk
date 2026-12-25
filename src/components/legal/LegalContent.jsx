@@ -14,7 +14,7 @@ function Segment({ seg }) {
   if (seg.href.startsWith('/')) return <A href={seg.href}>{seg.label}</A>;
   return <a href={seg.href}>{seg.label}</a>;   // mailto:, tel:
 }
-const Text = ({ value }) => (Array.isArray(value) ? value.map((s, i) => <Segment key={i} seg={s} />) : value);
+export const Text = ({ value }) => (Array.isArray(value) ? value.map((s, i) => <Segment key={i} seg={s} />) : value);
 
 function Block({ block }) {
   if (block && block.list) {
@@ -38,42 +38,49 @@ function HelpCard({ text, className }) {
   );
 }
 
-export default function LegalContent({ data }) {
-  const [active, setActive] = useState(data.sections[0].id);
+/* "On this page" links; also used by the blog articles */
+export function Toc({ sections }) {
+  const [active, setActive] = useState(sections[0].id);
   const [tocOpen, setTocOpen] = useState(false);   // small screens: contents list is collapsible
 
   // Highlight the section currently being read
   useEffect(() => {
-    const els = data.sections.map((s) => document.getElementById(s.id)).filter(Boolean);
+    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
     const io = new IntersectionObserver((entries) => {
       const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       if (visible[0]) setActive(visible[0].target.id);
     }, { rootMargin: '-120px 0px -55% 0px' });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [data]);
+  }, [sections]);
 
+  return (
+    <nav className={cx('legal-toc', tocOpen && 'is-open')} aria-label="On this page">
+      <button type="button" className="legal-toc__toggle" aria-expanded={tocOpen} onClick={() => setTocOpen((o) => !o)}>
+        On this page
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      <p className="legal-toc__title">On this page</p>
+      <ol>
+        {sections.map((s, i) => (
+          <li key={s.id}>
+            {/* plain #links: jump within this page */}
+            <a href={`#${s.id}`} className={cx(active === s.id && 'is-active')} aria-current={active === s.id ? 'true' : undefined} onClick={() => setTocOpen(false)}>
+              <span>{String(i + 1).padStart(2, '0')}</span>{s.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export default function LegalContent({ data }) {
   return (
     <section className="section legal" id="policy">
       <div className="container legal__grid">
         <aside className="legal__aside">
-          <nav className={cx('legal-toc', tocOpen && 'is-open')} aria-label="On this page">
-            <button type="button" className="legal-toc__toggle" aria-expanded={tocOpen} onClick={() => setTocOpen((o) => !o)}>
-              On this page
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <p className="legal-toc__title">On this page</p>
-            <ol>
-              {data.sections.map((s, i) => (
-                <li key={s.id}>
-                  {/* plain #links: jump within this page */}
-                  <a href={`#${s.id}`} className={cx(active === s.id && 'is-active')} aria-current={active === s.id ? 'true' : undefined} onClick={() => setTocOpen(false)}>
-                    <span>{String(i + 1).padStart(2, '0')}</span>{s.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <Toc sections={data.sections} />
           <HelpCard text={data.help} className="legal-help--aside" />
         </aside>
 

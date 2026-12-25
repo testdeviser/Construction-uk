@@ -180,6 +180,7 @@ export const quickLinks = [
   { label: 'About Us', href: '/about' },
   { label: 'Our Services', href: '#services' },
   { label: 'Our Projects', href: '/projects' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/contact' },
 ];
 
