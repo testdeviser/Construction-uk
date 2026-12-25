@@ -1,13 +1,15 @@
 import { company } from '../data/site';
 import { PhoneIcon } from './Icons';
-import { A, Img } from './common';
+import { A, Img, cx } from './common';
 
 /* Banner at the top of inner pages (About, Contact…):
    eyebrow, two-line heading, intro text, and a bottom bar with breadcrumb + phone number.
-   `data` = { eyebrow, title: [line1, line2], text, image, alt } */
-export default function PageHero({ data }) {
+   `data` = { eyebrow, title: [line1, line2], text, image, alt }
+   Optional `parent` = { label, href }: a step between Home and this page in the breadcrumb.
+   `compact`: shorter banner, used on blog articles. */
+export default function PageHero({ data, compact }) {
   return (
-    <section className="page-hero" id="home">
+    <section className={cx('page-hero', compact && 'page-hero--compact')} id="home">
       <div className="page-hero__media media" data-label="Banner image">
         <Img src={data.image} alt={data.alt} loading="eager" />
       </div>
@@ -29,6 +31,7 @@ export default function PageHero({ data }) {
           <nav className="breadcrumb reveal" style={{ '--d': 4 }} aria-label="Breadcrumb">
             <ol>
               <li><A href="/">Home</A></li>
+              {data.parent && <li><A href={data.parent.href}>{data.parent.label}</A></li>}
               <li aria-current="page">{data.eyebrow}</li>
             </ol>
           </nav>

@@ -53,6 +53,27 @@ export const pages = [
     description: 'Keep your home in good condition with general property repairs and ongoing maintenance from Base Root Construction. Request a free quote today.',
   },
   {
+    path: '/blog', page: 'blog',
+    title: 'Blog: Home Improvement Tips | Base Root Construction',
+    description: 'Read practical home improvement guides from Base Root Construction, with simple advice on planning renovations, kitchens, roofing and home care.',
+  },
+  /* Blog articles: `post` picks the content in data/blog.jsx */
+  {
+    path: '/blog/prepare-for-home-renovation', page: 'blog', post: 'prepare-for-home-renovation',
+    title: 'How to Prepare for a Home Renovation | Base Root Construction',
+    description: 'Planning a home renovation? Set your priorities and budget, check permissions early and get your home ready before work starts with this simple guide.',
+  },
+  {
+    path: '/blog/planning-a-kitchen', page: 'blog', post: 'planning-a-kitchen',
+    title: 'Planning a Kitchen That Works | Base Root Construction',
+    description: 'Plan a kitchen that works every day. Simple advice on layout, storage, sockets, lighting and finishes, and the right order to decide on them.',
+  },
+  {
+    path: '/blog/signs-your-roof-needs-attention', page: 'blog', post: 'signs-your-roof-needs-attention',
+    title: 'Signs Your Roof Needs Attention | Base Root Construction',
+    description: 'Learn how to spot roof problems early, from slipped tiles and damp ceilings to blocked gutters, and what to do safely if you find one at home.',
+  },
+  {
     path: '/privacy-policy', page: 'privacy',
     title: 'Privacy Policy | Base Root Construction',
     description: 'How Base Root Construction collects, uses and protects your personal information when you use our website or contact us about your project.',
@@ -69,7 +90,14 @@ export const pages = [
   },
 ];
 
+/* Shown for any address not listed above. Kept out of `pages` so it gets no folder or sitemap entry. */
+export const notFoundPage = {
+  page: '404',
+  title: 'Page Not Found | Base Root Construction',
+  description: 'Sorry, we could not find that page. Return to the Base Root Construction homepage or contact us for help with your project.',
+};
+
 export const pageByPath = (pathname) => {
   const p = pathname.replace(/\/+$/, '') || '/';
-  return pages.find((x) => x.path === p) || pages[0];
+  return pages.find((x) => x.path === p) || (p === '/index.html' ? pages[0] : notFoundPage);
 };

@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pages } from './src/pages.js'
+import { notFoundPage, pages } from './src/pages.js'
 
 // Folder the site lives in on the server: '/' = the top of its own domain.
 // For a sub-folder use e.g. '/design/construction-uk/' (and see server-dir in deploy.yml).
@@ -17,6 +17,8 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
    a folder per page (about/index.html …) with that page's own <title> and description.
    Opening or refreshing /about then loads a real file, and React Router takes over.
    Old .html links (about.html …) get a tiny redirect page to the new address.
+   404.html / 404.shtml are the "page not found" page: the server shows one of them
+   (which name depends on the hosting) for addresses that don't exist.
    It also writes sitemap.xml, listing every page in src/pages.js. */
 function pageFolders() {
   let outDir
@@ -45,6 +47,11 @@ function pageFolders() {
 </head><body><a href="${to}">${esc(p.title)}</a></body></html>
 `)
       }
+
+      const notFoundHtml = html
+        .replace(/<title>[^<]*<\/title>/, `<title>${esc(notFoundPage.title)}</title>\n  <meta name="robots" content="noindex">`)
+        .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(notFoundPage.description)}`)
+      for (const f of ['404.html', '404.shtml']) writeFileSync(resolve(outDir, f), notFoundHtml)
 
       // Addresses end in "/" because that is where the server sends /about etc.
       const urls = pages.map((p) => `  <url><loc>${SITE_URL}${BASE}${p.path === '/' ? '' : `${p.path.slice(1)}/`}</loc></url>`)
