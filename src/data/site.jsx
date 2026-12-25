@@ -12,9 +12,20 @@ export const company = {
   phone: '+44 7395 671627',
   phoneHref: 'tel:+447395671627',
   email: 'hi@baserootconstruction.co.uk',
-  address: 'Ashmore Avenue, Wolverhampton',
-  mapHref: 'https://www.google.com/maps/place/Ashmore+Ave,+Wolverhampton,+UK/@52.6159187,-2.0569871,17z/data=!4m6!3m5!1s0x48709ec35c9d04d3:0x76a2377c6d2d370b!8m2!3d52.6159187!4d-2.0569871',   // the address links here
+  address: '53 Ashmore Avenue, Wolverhampton, WV11 2NB, United Kingdom',
+  mapHref: 'https://www.google.com/maps/search/?api=1&query=53+Ashmore+Avenue,+Wolverhampton,+WV11+2NB,+UK',   // the address links here
 };
+
+/* Social media: top bar and footer. Phones show only the first four in the top bar; the footer always shows all. */
+export const socialLinks = [
+  { name: 'Facebook', href: 'https://www.facebook.com/baserootconstruction' },
+  { name: 'Instagram', href: 'https://www.instagram.com/baserootconstructions' },
+  { name: 'X', href: 'https://x.com/BaseRootBuilder' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@BaseRootConstruction' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/base-root-construction/' },
+  { name: 'Pinterest', href: 'https://www.pinterest.com/baserootconstruction/' },
+  { name: 'Threads', href: 'https://www.threads.com/@baserootconstructions' },
+];
 
 /* `page` marks which page a link belongs to (highlights it in the menu).
    Links starting with / are pages; links starting with # point at homepage sections (on other pages they lead back to the homepage). */
@@ -298,7 +309,7 @@ export const contactPage = {
     //   { day: 'Sunday', time: 'Closed' },
     hours: [],
     // Google map of the address above. For an exact pin, use Share › Embed a map on Google Maps and paste the src="…" value
-    mapEmbed: 'https://www.google.com/maps?q=Ashmore+Avenue,+Wolverhampton,+UK&z=15&hl=en-GB&output=embed',
+    mapEmbed: 'https://www.google.com/maps?q=53+Ashmore+Avenue,+Wolverhampton,+WV11+2NB,+UK&z=15&hl=en-GB&output=embed',
   },
 };
 
