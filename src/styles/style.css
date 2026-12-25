@@ -133,7 +133,7 @@ section#services, section#promo, section#projects, section#process, section#faqs
 .topbar__social li:last-child { border-right: 0; }
 
 .topbar__social a {
-  width: 60px;
+  width: 44px;
   height: 100%;
   display: grid;
   place-items: center;
@@ -142,6 +142,23 @@ section#services, section#promo, section#projects, section#process, section#faqs
 
 .topbar__social svg { width: 17px; height: 17px; fill: currentColor; }
 .topbar__social a:hover { background: var(--accent); }
+
+/* keep the top bar on one line as the screen gets narrower */
+.topbar__tagline, .topbar__contact li { white-space: nowrap; }
+@media (max-width: 1360px) {
+  .topbar__social a { width: 36px; }
+  .topbar__contact { gap: 16px; padding-right: 20px; }
+}
+@media (max-width: 1260px) {
+  .topbar__tagline { display: none; }
+  .topbar__right { flex: 1; justify-content: space-between; }
+  .topbar__social a { width: 44px; }
+}
+@media (max-width: 940px) {
+  .topbar__social a { width: 38px; }
+  .topbar__social li:nth-child(n + 5) { display: none; }   /* the footer shows them all */
+  .topbar__social li:nth-child(4) { border-right: 0; }
+}
 
 /* ---------------- Main header ---------------- */
 .header {
@@ -1861,7 +1878,7 @@ a.contact-card:hover .contact-card__go { opacity: 1; transform: none; }
 .footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 3px; border-radius: 3px; background: var(--accent); transition: width .5s var(--ease); }
 .footer__col:hover h4::after { width: 56px; }
 
-.footer__social { display: flex; gap: 10px; }
+.footer__social { display: flex; flex-wrap: wrap; gap: 10px; max-width: 206px; }   /* rows of four */
 .footer__social a {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); color: var(--white);
@@ -2314,7 +2331,6 @@ main > section:not(.hero),
   .topbar { height: 44px; font-size: 14px; border-radius: 12px; padding-left: 16px; }
   .topbar__contact li:nth-child(n + 2) { display: none; }
   .topbar__contact { padding-right: 12px; }
-  .topbar__social a { width: 44px; }
 
   /* buttons */
   .btn { height: 52px; padding: 0 26px; font-size: 15px; }
