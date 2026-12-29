@@ -187,7 +187,7 @@ export default function Projects({ head = defaultHead, showMore = true }) {
             {/* desktop only: how far along the photos you are */}
             <span className="projects__hint" aria-hidden="true">Scroll to explore <ArrowRight /></span>
             <span className="projects__bar" ref={barRef} aria-hidden="true"><i></i></span>
-            <A href="/projects" className="btn btn--dark">View All Projects <ArrowRight /></A>
+            <A href="/projects" className="btn btn--primary">View All Projects <ArrowRight /></A>
           </Reveal>
         ) : (
           <Reveal className="center projects__more">

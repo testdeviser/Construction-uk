@@ -53,7 +53,7 @@ export default function Hero() {
 
       <div className="container hero__grid">
         <div className="hero__content">
-          <p className="hero__tag reveal" style={{ '--d': 0 }}>Building. Renovating. Transforming.</p>
+          <p className="eyebrow eyebrow--light hero__tag reveal" style={{ '--d': 0 }}>Building. Renovating. Transforming.</p>
           <h1 className="hero__title">
             {/* the space keeps the words apart for search engines and screen readers */}
             <span className="reveal-line"><span style={{ '--d': 1 }}>Transforming Houses</span></span>{' '}
@@ -61,7 +61,7 @@ export default function Hero() {
           </h1>
           <p className="hero__text reveal" style={{ '--d': 3 }}>From complete house rebuilds and renovations to roofing, kitchens, bathrooms and everyday property repairs, we provide building and home improvement solutions tailored to your property.</p>
           <div className="btn-group reveal" style={{ '--d': 4 }}>
-            <a href="#contact" className="btn btn--primary">Explore Our Services <ArrowRight /></a>
+            <a href="#services" className="btn btn--primary">Explore Our Services <ArrowRight /></a>
           </div>
         </div>
 

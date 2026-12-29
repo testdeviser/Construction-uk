@@ -30,7 +30,7 @@ function BlogHome({ head, list, id }) {
           ))}
         </div>
 
-        <Reveal className="bhome__more" d={2}><A href="/blog" className="btn btn--dark">View All Articles <ArrowRight /></A></Reveal>
+        <Reveal className="bhome__more" d={2}><A href="/blog" className="btn btn--primary">View All Articles <ArrowRight /></A></Reveal>
       </div>
     </section>
   );

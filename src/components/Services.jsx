@@ -78,16 +78,6 @@ export default function Services() {
         {/* line along the bottom: which panel is open */}
         <span className="svc-row__bar" aria-hidden="true"><i style={{ width: ((active + 1) / n) * 100 + '%' }}></i></span>
       </div>
-
-      <div className="container">
-        <Reveal className="services__foot">
-          <p><strong>Not sure which service you need?</strong> Tell us about your project and we'll point you in the right direction.</p>
-          <div className="btn-group">
-            <a href="#contact" className="btn btn--primary">Discuss Your Project <ArrowRight /></a>
-            <a href="#" className="btn btn--dark">View All Services <ArrowRight /></a>
-          </div>
-        </Reveal>
-      </div>
     </section>
   );
 }

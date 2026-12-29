@@ -54,6 +54,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 section#promo, section#projects, section#process, section#faqs {
     border-radius: 28px;
 }
+#promo + #projects { background: var(--warm-white); }   /* homepage only: same colour as the page, no gap above */
 
 /* ---------------- Top bar ---------------- */
 .topbar {
@@ -115,7 +116,6 @@ section#promo, section#projects, section#process, section#faqs {
   content: ""; display: block; height: 6px;
   background: repeating-linear-gradient(135deg, var(--accent) 0 9px, #151515 9px 18px);
 }
-.page-hero { margin-top: 16px; }   /* gap between the stripe and the banner on the inner pages */
 
 .header.is-scrolled {
   box-shadow: 0 6px 24px rgba(31, 31, 31, .08);
@@ -141,7 +141,7 @@ section#promo, section#projects, section#process, section#faqs {
 .header__call:hover { color: var(--accent); }
 .header__call:hover .header__call-icon { background: var(--accent); color: var(--white); }
 .header__call:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.header .btn { height: 52px; padding: 0 24px; border-radius: 4px; }
+.header .btn { height: 52px; padding: 0 26px; }
 @media (max-width: 1200px) {
   .header__call { display: none; }
   .header__cta { margin-left: auto; }
@@ -484,14 +484,6 @@ p { margin: 0 0 16px; color: var(--muted); }
 }
 .hero { --hero-bar: clamp(60px, 9vh, 96px); }
 
-.hero__tag {
-  display: table; margin: 0 0 clamp(12px, 2.4vh, 24px); padding: 6px 12px; border-radius: 3px;
-  font-size: 13px; font-weight: 800; letter-spacing: .04em; line-height: 1.4; text-transform: uppercase;
-  color: #151515; background: #ff7645;
-}
-/* square buttons and card corners, as in the header */
-.hero .btn { border-radius: 4px; }
-.hero .form--hero .btn { border-radius: 999px; }   /* the glass form keeps its round buttons */
 .hero__title {
   margin: 0 0 clamp(14px, 2.6vh, 26px);
   font-size: clamp(40px, min(8.4vh, (100vw - 680px) / 10.9), 60px);   /* the longest line must fit beside the form */
@@ -791,9 +783,97 @@ p { margin: 0 0 16px; color: var(--muted); }
 }
 
 /* =========================================================
+   HOMEPAGE ABOUT (#about, About.jsx). The .about collage above is used on the inner pages.
+   ========================================================= */
+.abt__head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px;
+  padding-bottom: 44px; border-bottom: 1px solid #dcd6cc;
+}
+.abt__head .h2 { margin: 0; font-size: clamp(var(--h2), 4vw, 56px); }
+.abt__line { display: block; }
+
+/* three round marks */
+.abt__marks { display: flex; gap: 18px; margin: 0; padding: 9px 0 0; list-style: none; }
+.abt__mark { width: 146px; display: grid; justify-items: center; align-content: start; gap: 14px; text-align: center; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: var(--charcoal); }
+.abt__seal { position: relative; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--white); border: 2px solid var(--accent); transition: background .3s var(--ease); }
+.abt__seal::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px dashed rgba(232,87,42,.45); transition: transform 1.2s var(--ease); }
+.abt__seal svg { width: 38px; height: 38px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s var(--ease); }
+.abt__mark:hover .abt__seal { background: var(--accent); }
+.abt__mark:hover .abt__seal::before { transform: rotate(60deg); }
+.abt__mark:hover .abt__seal svg { stroke: var(--white); }
+
+.abt__body { display: grid; grid-template-columns: minmax(0, 1fr) 460px; margin-top: 48px; }
+.abt__main { padding-right: 64px; }
+.abt__main > p { margin: 0 0 22px; font-size: 17px; line-height: 1.75; color: #5f5a53; }
+.abt__side { display: grid; padding-left: 56px; border-left: 1px solid #dcd6cc; }
+
+.abt__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px 48px; margin-top: 40px; }
+.abt__call { display: inline-flex; align-items: center; gap: 18px; color: var(--charcoal); }
+.abt__photo { position: relative; flex: none; width: 76px; height: 76px; }
+.abt__photo .media { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.abt__photo .media::after { display: none; }
+.abt__photo i { position: absolute; right: -4px; bottom: -2px; display: grid; place-items: center; width: 34px; height: 34px; z-index: 2; border-radius: 50%; border: 3px solid var(--warm-white); background: var(--accent); }
+.abt__photo i svg { width: 15px; height: 15px; fill: var(--white); stroke: none; }
+.abt__call small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); }
+.abt__call b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; transition: color .25s var(--ease); }
+.abt__call:hover b { color: var(--accent-dark); }
+
+/* big number, line, short text; slides share one grid cell so the height never jumps */
+.abt__facts { display: flex; flex-direction: column; justify-content: center; }
+.abt__slides { display: grid; }
+.abt__fact { grid-area: 1 / 1; opacity: 0; transform: translateX(24px); transition: opacity .3s var(--ease), transform .5s var(--ease); }
+.abt__fact.is-active { opacity: 1; transform: none; transition-delay: .15s; }
+.abt__figure { display: flex; align-items: center; gap: 24px; margin: 0 0 26px; padding-bottom: 26px; border-bottom: 1px solid #dcd6cc; }
+.abt__figure b { font-size: 104px; font-weight: 800; line-height: .8; letter-spacing: -.05em; color: var(--accent); }
+.abt__figure span { max-width: 230px; font-size: 23px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.abt__note { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.6; color: var(--charcoal); }
+.abt__dots { display: flex; justify-content: flex-end; gap: 6px; margin: 18px -8px 0 0; }
+.abt__dot { display: grid; place-items: center; width: 28px; height: 28px; }
+.abt__dot::before { content: ""; width: 11px; height: 11px; background: #151515; transition: background .3s var(--ease), transform .3s var(--ease); }
+.abt__dot.is-active::before { background: var(--accent); }
+.abt__dot:hover::before { transform: scale(1.25); }
+.abt__dot:focus-visible { outline: 2px solid var(--accent); }
+
+@media (max-width: 1280px) {
+  .abt__body { grid-template-columns: minmax(0, 1fr) 410px; }
+  .abt__main { padding-right: 44px; }
+  .abt__side { padding-left: 44px; }
+  .abt__marks { gap: 4px; }
+  .abt__head { gap: 28px; }
+  .abt__head .h2 { font-size: 44px; }
+  .abt__actions { column-gap: 26px; }
+}
+@media (max-width: 1100px) {
+  .abt__head { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-bottom: 36px; }
+  .abt__head .h2 { font-size: var(--h2); }
+  .abt__marks { justify-content: space-between; max-width: 560px; }
+  .abt__body { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  .abt__main { padding-right: 0; }
+  .abt__main > p { margin-bottom: 16px; }
+  .abt__actions { margin-top: 28px; }
+  .abt__side { margin-top: 36px; padding: 36px 0 0; border-left: 0; border-top: 1px solid #dcd6cc; }
+}
+@media (max-width: 560px) {
+  .abt__marks { gap: 10px; }
+  .abt__mark { width: auto; flex: 1 1 0; min-width: 0; font-size: 13px; }
+  .abt__seal { width: 68px; height: 68px; }
+  .abt__seal::before { inset: -7px; }
+  .abt__seal svg { width: 28px; height: 28px; }
+  .abt__main > p { font-size: 16px; line-height: 1.65; }
+  .abt__actions .btn { width: 100%; }
+  .abt__figure { gap: 18px; margin-bottom: 20px; padding-bottom: 20px; }
+  .abt__figure b { font-size: 80px; }
+  .abt__figure span { font-size: 19px; }
+  .abt__note { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abt__fact, .abt__seal, .abt__seal::before { transition: none; }
+}
+
+/* =========================================================
    03 SERVICES – expanding panels
    ========================================================= */
-.services { background: var(--white); padding: var(--section-y) 0; }
+.services { background: var(--white); padding: var(--section-y) 0 0; }   /* the panels close the section */
 
 .services__intro { display: grid; gap: 22px; }
 
@@ -867,21 +947,6 @@ p { margin: 0 0 16px; color: var(--muted); }
 .svc__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .svc__tags li { display: flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 3px; background: rgba(17,17,17,.72); font-size: 14px; font-weight: 600; }
 .svc__tags li::before { content: ""; width: 6px; height: 11px; margin: -3px 3px 0 2px; border: solid #ff7645; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
-.svc__link { height: 54px; padding: 0 28px; border-radius: 4px; }
-
-.services__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  margin-top: var(--cta-gap);
-  padding: 26px 32px;
-  background: var(--warm-white);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-}
-.services__foot p { margin: 0; font-size: 16px; max-width: 560px; }
-.services__foot strong { color: var(--charcoal); }
 
 
 /* =========================================================
@@ -1190,6 +1255,7 @@ p { margin: 0 0 16px; color: var(--muted); }
 .project:hover figcaption > :not(.project__go), .project:focus-within figcaption > * { opacity: 1; transform: none; }
 .project:hover .media::after, .project:focus-within .media::after { opacity: 0; }
 .project .media::after { z-index: 2; transition: opacity .3s var(--ease); }
+.projects--show .project .media::after { display: none; }   /* homepage: clear photos, no label */
 .project:hover .project__num, .project:focus-within .project__num { background: var(--accent); border-color: var(--accent); }
 /* dim siblings to spotlight the hovered tile */
 .gallery:hover .project:not(:hover) .media img { filter: saturate(.6) brightness(.8); }
@@ -1251,7 +1317,6 @@ p { margin: 0 0 16px; color: var(--muted); }
   .projects--show .project[data-reveal].is-visible { transform: none; }
   .projects--show .project__open:focus-visible { border-radius: 6px; }
   .projects--show .project .media { inset: 0 -7%; transform: translate3d(var(--px, 0), 0, 0); }
-  .projects--show .project .media::after { display: none; }
   .projects--show .project .media::before { background: linear-gradient(180deg, rgba(17,17,17,.1) 0%, rgba(17,17,17,0) 40%, rgba(17,17,17,.82) 100%); }
   .projects--show .project__num { height: 28px; padding: 0 10px; border-radius: 3px; background: rgba(17,17,17,.6); border-color: transparent; transition: opacity .35s var(--ease), background .3s var(--ease); }
 
@@ -1274,7 +1339,7 @@ p { margin: 0 0 16px; color: var(--muted); }
   /* bottom row: hint, progress line, button */
   .projects--show .projects__more { flex: none; display: flex; align-items: center; gap: 24px; margin-top: clamp(14px, 2.4vh, 26px); }
   .projects--show .projects__more[data-reveal] { opacity: 1; transform: none; } /* sits at the screen edge, so never wait for a scroll reveal */
-  .projects--show .projects__more .btn { height: 50px; padding: 0 26px; border-radius: 4px; order: -1; }
+  .projects--show .projects__more .btn { order: -1; }
   .projects--show.is-scrolling-x .projects__hint { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--charcoal); white-space: nowrap; }
   .projects__hint svg { width: 18px; height: 18px; color: var(--accent); animation: hintNudge 1.6s var(--ease) infinite; }
   .projects--show.is-scrolling-x .projects__bar { display: block; flex: 1; margin-right: clamp(0px, calc(1500px - 100vw), 70px); /* clear of the back-to-top button */ height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
@@ -1974,7 +2039,9 @@ a.fcontact:hover .fcontact__icon { background: var(--accent); color: var(--white
    PAGE GUTTERS – every section after the hero
    keeps the same left/right space as the hero banner
    ========================================================= */
-main > section:not(.hero, .services) { margin-left: var(--gutter); margin-right: var(--gutter); }
+main > section:not(.hero, .page-hero, .services) { margin-left: var(--gutter); margin-right: var(--gutter); }
+/* full-width sections: keep their text in line with the sections above and below */
+.services > .container, .page-hero .container { width: calc(100% - 2 * var(--gutter)); }
 
 /* =========================================================
    HERO QUOTE FORM – glass style (matches the old "What are you planning?" card)
@@ -2161,7 +2228,6 @@ main > section:not(.hero, .services) { margin-left: var(--gutter); margin-right:
      the same space as the left/right margin. */
   .promo__inner { padding-top: var(--section-y); padding-bottom: var(--section-y); }
   .footer__grid { padding-top: var(--section-y); }
-  #services + #promo,
   #projects + #process { margin-top: var(--gutter); }
   /* the contact box is the card here, so its section only needs the gutter around it */
   .final-cta { padding-top: var(--gutter); padding-bottom: var(--gutter); }
@@ -2313,7 +2379,6 @@ main > section:not(.hero, .services) { margin-left: var(--gutter); margin-right:
   .svc__title { font-size: 28px; }
   .svc__body p { font-size: 15.5px; }
 
-  .services__foot { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
 
   /* testimonials: one card at a time, stage height follows the card */
   .tstage { display: grid; height: auto; padding-top: 20px; touch-action: pan-y; }
@@ -2553,7 +2618,6 @@ main > section:not(.hero, .services) { margin-left: var(--gutter); margin-right:
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-direction: column;
   min-height: 540px;
-  border-radius: 28px;
   color: var(--white);
   background: #2a2622;
 }
@@ -2726,7 +2790,7 @@ main > section:not(.hero, .services) { margin-left: var(--gutter); margin-right:
 
 /* ---------- About page: ≤760 large phones ---------- */
 @media (max-width: 760px) {
-  .page-hero, section.mv, section.partners { border-radius: 22px; }
+  section.mv, section.partners { border-radius: 22px; }
   .page-hero__inner { padding-top: 56px; padding-bottom: 48px; }
   .page-hero__text { font-size: 16px; }
   .page-hero__bottom-inner { min-height: 64px; }
@@ -2993,7 +3057,7 @@ a.location__card:focus-visible { outline: 2px solid var(--accent); outline-offse
    Reuses .page-hero, the homepage gallery, process, testimonials and the CTA box.
    Adds: service photo cards.
    ========================================================= */
-.page-hero + .projects { margin-top: var(--gutter); }   /* banner and gallery are both cards */
+.page-hero + .projects { margin-top: var(--gutter); }   /* the gallery is a card */
 
 .svc-cards__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .scard {
@@ -3321,6 +3385,7 @@ a.location__card:focus-visible { outline: 2px solid var(--accent); outline-offse
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
   font-size: 14px; font-weight: 800; color: var(--white); background: var(--accent); box-shadow: 0 8px 18px rgba(232,87,42,.25);
 }
+.legal__body { overflow-wrap: break-word; }
 .legal-sec p { margin: 0 0 16px; font-size: 16px; line-height: 1.75; color: var(--muted); }
 .legal-sec a { font-weight: 700; color: var(--accent); text-decoration: underline; text-decoration-color: rgba(232,87,42,.35); text-underline-offset: 3px; transition: text-decoration-color .2s var(--ease); }
 .legal-sec a:hover { text-decoration-color: var(--accent); }
@@ -3340,7 +3405,7 @@ a.location__card:focus-visible { outline: 2px solid var(--accent); outline-offse
 
 /* ---------- Legal pages: ≤900 – one column, contents become a collapsible bar ---------- */
 @media (max-width: 900px) {
-  .legal__grid { grid-template-columns: 1fr; gap: 16px; }
+  .legal__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .legal__aside { position: static; }
   .legal-help--aside { display: none; }
   .legal-help--bottom { display: block; }
@@ -3370,7 +3435,7 @@ a.location__card:focus-visible { outline: 2px solid var(--accent); outline-offse
 /* =========================================================
    404 PAGE – reuses .page-hero, in light colours and without the photo
    ========================================================= */
-.notfound { min-height: 620px; margin-top: var(--gutter); margin-bottom: var(--gutter); color: var(--charcoal); background: var(--white); border: 1px solid var(--line); }
+.notfound { min-height: 620px; color: var(--charcoal); background: var(--white); }
 .notfound .page-hero__glow {
   background:
     radial-gradient(circle at 82% 28%, rgba(232,87,42,.14), transparent 45%),
@@ -3427,7 +3492,6 @@ a.location__card:focus-visible { outline: 2px solid var(--accent); outline-offse
 .bhome__head .h2 { margin-bottom: 14px; }
 .bhome__head .section-head__text { margin: 0; max-width: none; }
 .bhome__list { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.bhome__more .btn { border-radius: 4px; }
 .bpost { position: relative; display: flex; flex-direction: column; }
 .bpost__media { flex: none; height: 250px; border-radius: 6px; }
 .bpost__media::after { display: none; }

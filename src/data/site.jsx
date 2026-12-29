@@ -95,14 +95,16 @@ export const heroSlides = [
 ];
 
 export const about = {
-  imgMain: { src: img('1768839725085-829e6ac7ac26', 1000), alt: 'Plasterer finishing an interior wall during a home renovation' },
-  imgSmall: { src: img('1556911220-bff31c812dba', 700), alt: 'Modern white kitchen with a marble island' },
-  tags: ['Structural Rebuilds', 'Interior Renovations', 'Outdoor Improvements', 'General Repairs'],
+  image: img('1768839725085-829e6ac7ac26', 300),   // small round photo beside the phone number
   highlights: [
-    { label: 'Comprehensive Building Solutions', svg: <path d={icons.house} /> },
-    { label: 'Attention to Every Detail', svg: <><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5" /></> },
     { label: 'Interior & Exterior Improvements', svg: <path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M2 20h20" /> },
+    { label: 'Attention to Every Detail', svg: <><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5" /></> },
     { label: 'Customer-Focused Approach', svg: <><circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></> },
+  ],
+  // big numbers on the right: the services below, and the steps of the quote form
+  facts: [
+    { number: 6, label: 'Building services in one place', text: 'A comprehensive range of interior and exterior solutions for every part of your home.' },
+    { number: 3, label: 'Simple steps to a free quote', text: 'Choose a service, add your details and tell us about your project.' },
   ],
 };
 
