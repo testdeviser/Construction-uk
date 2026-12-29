@@ -827,7 +827,8 @@ p { margin: 0 0 16px; color: var(--muted); }
 .abt__figure b { font-size: 104px; font-weight: 800; line-height: .8; letter-spacing: -.05em; color: var(--accent); }
 .abt__figure span { max-width: 230px; font-size: 23px; font-weight: 600; line-height: 1.35; color: var(--muted); }
 .abt__note { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.6; color: var(--charcoal); }
-.abt__dots { display: flex; justify-content: flex-end; gap: 6px; margin: 18px -8px 0 0; }
+.abt__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.abt__dots { display: flex; flex: none; gap: 6px; margin-right: -8px; }
 .abt__dot { display: grid; place-items: center; width: 28px; height: 28px; }
 .abt__dot::before { content: ""; width: 11px; height: 11px; background: #151515; transition: background .3s var(--ease), transform .3s var(--ease); }
 .abt__dot.is-active::before { background: var(--accent); }
