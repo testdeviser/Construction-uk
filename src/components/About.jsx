@@ -34,17 +34,20 @@ function Facts() {
           </div>
         ))}
       </div>
-      <div className="abt__dots">
-        {facts.map((f, i) => (
-          <button
-            type="button"
-            key={f.label}
-            className={cx('abt__dot', i === current && 'is-active')}
-            aria-label={`Show: ${f.number} ${f.label}`}
-            aria-current={i === current ? 'true' : undefined}
-            onClick={() => setCurrent(i)}
-          ></button>
-        ))}
+      <div className="abt__foot">
+        <a href="#contact" className="btn btn--primary">Get a Free Quote <ArrowRight /></a>
+        <div className="abt__dots">
+          {facts.map((f, i) => (
+            <button
+              type="button"
+              key={f.label}
+              className={cx('abt__dot', i === current && 'is-active')}
+              aria-label={`Show: ${f.number} ${f.label}`}
+              aria-current={i === current ? 'true' : undefined}
+              onClick={() => setCurrent(i)}
+            ></button>
+          ))}
+        </div>
       </div>
     </div>
   );
