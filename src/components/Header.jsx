@@ -3,26 +3,21 @@ import { useLocation } from 'react-router';
 import { company, navLinks, services } from '../data/site';
 import logo from '../assets/logo.svg';
 import logoLight from '../assets/logo-light.svg';
-import { ArrowRight, SocialList } from './Icons';
+import { ArrowRight, CheckIcon, MailIcon, PhoneIcon, PinIcon, SocialList } from './Icons';
 import { A, cx, usePage } from './common';
 
 export function Topbar() {
   return (
-    <div className="topbar-wrap">
-      <div className="topbar">
-        <p className="topbar__tagline">{company.tagline}</p>
+    <div className="topbar">
+      <div className="topbar__inner">
+        <ul className="topbar__info">
+          <li className="topbar__tagline"><CheckIcon />{company.tagline}</li>
+          <li className="topbar__area"><PinIcon />{company.area}</li>
+          {/* narrower screens only: on wide screens the number is in the header below */}
+          <li className="topbar__phone"><a href={company.phoneHref}><PhoneIcon />{company.phone}</a></li>
+        </ul>
         <div className="topbar__right">
-          <ul className="topbar__contact">
-            <li>
-              <span className="topbar__label">Call Us:</span>
-              <a href={company.phoneHref} className="topbar__value">{company.phone}</a>
-            </li>
-            <li className="topbar__sep" aria-hidden="true"></li>
-            <li>
-              <span className="topbar__label">Mail Us:</span>
-              <a href={`mailto:${company.email}`} className="topbar__value">{company.email}</a>
-            </li>
-          </ul>
+          <a href={`mailto:${company.email}`} className="topbar__mail"><MailIcon />{company.email}</a>
           <SocialList className="topbar__social" />
         </div>
       </div>
@@ -134,6 +129,11 @@ export default function Header() {
             <ArrowRight />
           </A>
         </nav>
+
+        <a href={company.phoneHref} className="header__call">
+          <span className="header__call-icon"><PhoneIcon /></span>
+          <span><small>Call Us</small>{company.phone}</span>
+        </a>
 
         <A href={quoteHref} className="btn btn--primary header__cta">
           Get a Free Quote

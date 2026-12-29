@@ -3,6 +3,7 @@ import { projectFilters, projects } from '../data/site';
 import { ArrowLeft, ArrowRight, ExpandIcon } from './Icons';
 import { A, Img, Reveal, Title, cx, usePage } from './common';
 import { prefersReducedMotion } from '../hooks';
+import { usePinnedTrack } from './projects/usePinnedTrack';
 
 const matches = (f) => (p) => f === 'all' || p.cat === f;
 
@@ -12,7 +13,8 @@ const defaultHead = {
   text: 'Explore how building, renovation and property improvements can transform the way a home looks, feels and functions.',
 };
 
-/* Project gallery. Homepage: default heading + "View All Projects".
+/* Project gallery. Homepage: default heading + "View All Projects"; on desktop it is a pinned
+   showcase that slides sideways as you scroll.
    Projects page: its own heading (`head`) and a quote button instead (`showMore={false}`). */
 export default function Projects({ head = defaultHead, showMore = true }) {
   const { quoteHref } = usePage();
@@ -30,6 +32,11 @@ export default function Projects({ head = defaultHead, showMore = true }) {
   const closeRef = useRef(null);
   const lbRef = useRef(null);
   const lastFocus = useRef(null);
+
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const barRef = useRef(null);
+  const track = usePinnedTrack({ sectionRef, trackRef, barRef, enabled: showMore });
 
   const visible = projects.filter(matches(filter));
 
@@ -60,7 +67,9 @@ export default function Projects({ head = defaultHead, showMore = true }) {
   useLayoutEffect(() => {
     const rects = before.current;
     before.current = null;
-    if (!rects || reduce) return;
+    if (!rects) return;
+    track.reset();
+    if (reduce) return;
     visible.forEach((p) => {
       const a = rects.get(p.id);
       if (!a) return;
@@ -122,8 +131,8 @@ export default function Projects({ head = defaultHead, showMore = true }) {
   const shown = lb && lb.list[lb.i];
 
   return (
-    <section className="section projects" id="projects">
-      <div className="container">
+    <section className={cx('section projects', showMore && 'projects--show')} id="projects" ref={sectionRef}>
+      <div className="container projects__pin">
         <div className="section-head section-head--center projects__head">
           <Reveal as="p" className="eyebrow" d={0}>{head.eyebrow}</Reveal>
           <Reveal as="h2" className="h2" d={1}><Title text={head.title} accent={head.accent} /></Reveal>
@@ -146,7 +155,7 @@ export default function Projects({ head = defaultHead, showMore = true }) {
           ))}
         </Reveal>
 
-        <div className={cx('gallery', filter !== 'all' && 'is-filtered')} id="gallery" onMouseMove={onGalleryMove} onMouseLeave={() => setCursorOn(false)}>
+        <div className={cx('gallery', filter !== 'all' && 'is-filtered')} id="gallery" ref={trackRef} onMouseMove={onGalleryMove} onMouseLeave={() => setCursorOn(false)}>
           {projects.map((p, i) => {
             const hidden = !matches(filter)(p);
             const enteringDelay = entering[p.id];
@@ -166,7 +175,8 @@ export default function Projects({ head = defaultHead, showMore = true }) {
                   <span>{p.catLabel}</span><strong>{p.title}</strong>
                   <i className="project__go"><ExpandIcon /></i>
                 </figcaption>
-                <button className="project__open" type="button" aria-label={`Open project ${p.id}: ${p.title}`} onClick={() => open(p)}></button>
+                <button className="project__open" type="button" aria-label={`Open project ${p.id}: ${p.title}`} onClick={() => open(p)}
+                  onFocus={(e) => { if (e.target.matches(':focus-visible')) track.reveal(itemRefs.current[p.id]); }}></button>
               </Reveal>
             );
           })}
@@ -174,6 +184,9 @@ export default function Projects({ head = defaultHead, showMore = true }) {
 
         {showMore ? (
           <Reveal className="center projects__more">
+            {/* desktop only: how far along the photos you are */}
+            <span className="projects__hint" aria-hidden="true">Scroll to explore <ArrowRight /></span>
+            <span className="projects__bar" ref={barRef} aria-hidden="true"><i></i></span>
             <A href="/projects" className="btn btn--dark">View All Projects <ArrowRight /></A>
           </Reveal>
         ) : (

@@ -12,6 +12,7 @@ export const company = {
   phone: '+44 7395 671627',
   phoneHref: 'tel:+447395671627',
   email: 'hi@baserootconstruction.co.uk',
+  area: 'Wolverhampton, United Kingdom',   // short location in the top bar
   address: '53 Ashmore Avenue, Wolverhampton, WV11 2NB, United Kingdom',
   mapHref: 'https://www.google.com/maps/search/?api=1&query=53+Ashmore+Avenue,+Wolverhampton,+WV11+2NB,+UK',   // the address links here
 };
