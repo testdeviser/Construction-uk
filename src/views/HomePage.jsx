@@ -17,8 +17,8 @@ export default function HomePage() {
       <Hero />
       <About />
       <Services />
-      <Promo />
       <Why />
+      <Promo />
       <Projects />
       <Process />
       <Testimonials />
