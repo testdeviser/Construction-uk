@@ -2085,13 +2085,19 @@ main > section:not(.hero, .page-hero, .services) { margin-left: var(--gutter); m
 .form--hero .field--float input, .form--hero .field--float textarea {
   color: var(--white); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22);
 }
-.form--hero .field--float label { color: rgba(255,255,255,.7); }
+.form--hero .field--float label { color: rgba(255,255,255,.88); }
 .form--hero .field--float input:focus, .form--hero .field--float textarea:focus {
   background: rgba(255,255,255,.14); border-color: #ff9466; box-shadow: 0 0 0 4px rgba(232,87,42,.25);
 }
 .form--hero .field--float input:focus + label, .form--hero .field--float textarea:focus + label { color: #ffb08f; }
 .form--hero .field--float input:not(:focus):not(:placeholder-shown) + label,
-.form--hero .field--float textarea:not(:focus):not(:placeholder-shown) + label { color: rgba(255,255,255,.6); }
+.form--hero .field--float textarea:not(:focus):not(:placeholder-shown) + label { color: rgba(255,255,255,.88); }
+/* Browser autofill paints the box pale blue, which hides the white label. The browser's colour can't be
+   overridden, so its change is delayed "forever" and the glass look stays (!important: also with reduced motion). */
+.form--hero .field--float input:-webkit-autofill {
+  -webkit-text-fill-color: var(--white); caret-color: var(--white);
+  transition: background-color 99999s 99999s, color 99999s 99999s !important;
+}
 .form--hero .field.has-error input { background: rgba(210,47,47,.18); border-color: #ff8a7a; }
 .form--hero .field.has-error label { color: #ffb3a8 !important; }
 .form--hero .field__count { color: rgba(255,255,255,.5); }
